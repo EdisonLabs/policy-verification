@@ -29,8 +29,8 @@ if ($policyCheckFolders) {
         ->setPublic(true);
 
     foreach ($policyCheckFolders as $folder) {
-        // $this is a reference to the current loader
-        $this->registerClasses(
+        // $loader is the current PhpFileLoader; $this is not supported since Symfony 7.
+        $loader->registerClasses(
             $definition,
             'EdisonLabs\\PolicyVerification\\',
             $folder

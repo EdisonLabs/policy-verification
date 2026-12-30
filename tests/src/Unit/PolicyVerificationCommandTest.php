@@ -17,7 +17,7 @@ class PolicyVerificationCommandTest extends TestCase
     /**
      * {@inheritdoc}
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         if (!defined('COMPOSER_INSTALL')) {
             $root = __DIR__.'/../../';
@@ -60,10 +60,10 @@ class PolicyVerificationCommandTest extends TestCase
             '--class' => '\EdisonLabs\PolicyVerification\Test\ExamplePolicyCheck',
         ]);
         $output = $tester->getDisplay();
-        $this->assertContains('[FAIL] Score 0% (0 of 1)', $output);
-        $this->assertContains('[FAIL] (HIGH) Example policy check: The policy fails', $output);
-        $this->assertContains('* Example policy check: Just an action example.', $output);
-        $this->assertContains('* Example policy check: Just an example of warning message', $output);
+        $this->assertStringContainsString('[FAIL] Score 0% (0 of 1)', $output);
+        $this->assertStringContainsString('[FAIL] (HIGH) Example policy check: The policy fails', $output);
+        $this->assertStringContainsString('* Example policy check: Just an action example.', $output);
+        $this->assertStringContainsString('* Example policy check: Just an example of warning message', $output);
 
         // Test fail JSON output.
         $tester->execute([
@@ -78,7 +78,7 @@ class PolicyVerificationCommandTest extends TestCase
         unset($output['timestamp']);
         $output = json_encode($output);
 
-        $this->assertContains('{"data":[],"result":false,"summary":{"total":1,"total_pass":0,"total_fail":1,"percentage_pass":0},"policies":{"test":{"example_policy_check":{"name":"Example policy check","description":"This is an example of a policy check","category":"Test","requirement_errors":[],"result":false,"message":"The policy fails","warnings":["Just an example of warning message"],"actions":["Just an action example."],"severity":"high"}}},"messages":{"pass":[],"fail":["The policy fails"],"action":["Just an action example."],"warning":["Just an example of warning message"],"requirement_error":[]}}', $output);
+        $this->assertStringContainsString('{"data":[],"result":false,"summary":{"total":1,"total_pass":0,"total_fail":1,"percentage_pass":0},"policies":{"test":{"example_policy_check":{"name":"Example policy check","description":"This is an example of a policy check","category":"Test","requirement_errors":[],"result":false,"message":"The policy fails","warnings":["Just an example of warning message"],"actions":["Just an action example."],"severity":"high"}}},"messages":{"pass":[],"fail":["The policy fails"],"action":["Just an action example."],"warning":["Just an example of warning message"],"requirement_error":[]}}', $output);
 
         // Test pass result output.
         $tester->execute([
@@ -87,10 +87,10 @@ class PolicyVerificationCommandTest extends TestCase
         ]);
         $output = $tester->getDisplay();
 
-        $this->assertContains('[PASS] Score 100% (1 of 1)', $output);
-        $this->assertContains('* Example policy check: Just an example of warning message', $output);
-        $this->assertContains('[PASS] (HIGH) Example policy check: The policy passes', $output);
-        $this->assertNotContains('Requirement errors', $output);
+        $this->assertStringContainsString('[PASS] Score 100% (1 of 1)', $output);
+        $this->assertStringContainsString('* Example policy check: Just an example of warning message', $output);
+        $this->assertStringContainsString('[PASS] (HIGH) Example policy check: The policy passes', $output);
+        $this->assertStringNotContainsString('Requirement errors', $output);
 
         // Test pass JSON output.
         $tester->execute([
@@ -107,7 +107,7 @@ class PolicyVerificationCommandTest extends TestCase
         unset($output['timestamp']);
         $output = json_encode($output);
 
-        $this->assertContains('{"data":{"pass":1},"result":true,"summary":{"total":1,"total_pass":1,"total_fail":0,"percentage_pass":100},"policies":{"test":{"example_policy_check":{"name":"Example policy check","description":"This is an example of a policy check","category":"Test","requirement_errors":[],"result":true,"message":"The policy passes","warnings":["Just an example of warning message"],"actions":["Just an action example."],"severity":"high"}}},"messages":{"pass":["The policy passes"],"fail":[],"action":["Just an action example."],"warning":["Just an example of warning message"],"requirement_error":[]}}', $output);
+        $this->assertStringContainsString('{"data":{"pass":1},"result":true,"summary":{"total":1,"total_pass":1,"total_fail":0,"percentage_pass":100},"policies":{"test":{"example_policy_check":{"name":"Example policy check","description":"This is an example of a policy check","category":"Test","requirement_errors":[],"result":true,"message":"The policy passes","warnings":["Just an example of warning message"],"actions":["Just an action example."],"severity":"high"}}},"messages":{"pass":["The policy passes"],"fail":[],"action":["Just an action example."],"warning":["Just an example of warning message"],"requirement_error":[]}}', $output);
 
         // Test exceptions.
         $this->expectException(RuntimeException::class);
@@ -135,11 +135,11 @@ class PolicyVerificationCommandTest extends TestCase
         ]);
         $output = $tester->getDisplay();
 
-        $this->assertContains('[FAIL] Score 0% (0 of 1)', $output);
-        $this->assertContains('[FAIL] (HIGH) Example policy check: Could not proceed with policy verification due to requirement errors', $output);
-        $this->assertNotContains('* Example policy check: Just an action example.', $output);
-        $this->assertNotContains('* Example policy check: Just an example of warning message', $output);
-        $this->assertContains('Requirement errors', $output);
-        $this->assertContains('Invalid data', $output);
+        $this->assertStringContainsString('[FAIL] Score 0% (0 of 1)', $output);
+        $this->assertStringContainsString('[FAIL] (HIGH) Example policy check: Could not proceed with policy verification due to requirement errors', $output);
+        $this->assertStringNotContainsString('* Example policy check: Just an action example.', $output);
+        $this->assertStringNotContainsString('* Example policy check: Just an example of warning message', $output);
+        $this->assertStringContainsString('Requirement errors', $output);
+        $this->assertStringContainsString('Invalid data', $output);
     }
 }
