@@ -59,7 +59,7 @@ class PolicyVerificationTest extends TestCase
     {
         /** @var \EdisonLabs\PolicyVerification\Check\AbstractPolicyCheckBase $checkBaseMock */
         $checkBaseMock = $this->getMockBuilder('EdisonLabs\PolicyVerification\Check\AbstractPolicyCheckBase')
-        ->setMethods([
+        ->onlyMethods([
             'skipCheck',
             'getName',
             'getDescription',

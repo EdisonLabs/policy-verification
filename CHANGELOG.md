@@ -2,6 +2,15 @@
 
 ## Releases
 
+### 3.0.0, unreleased
+- Support Symfony 7 (symfony/config, console and dependency-injection ^6.4 || ^7.0), for Drupal 11.
+- Requires PHP 8.1 or later.
+- Added return types to PolicyVerificationCommand::configure(), initialize() and execute(). Subclasses that override them must add the same return types.
+- execute() now returns Command::SUCCESS.
+- Fixed explode() deprecation when --data-exclude-output is not given.
+- Tests moved to PHPUnit 10.5 / 11.
+- 2.x is skipped: the stale 2.x branch predates 1.x.
+
 ### 1.2.0, 2023-11-13
 - Upgraded symfony/config to ^6.2.
 - Upgraded symfony/console to ^6.2.

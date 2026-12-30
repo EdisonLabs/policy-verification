@@ -50,7 +50,7 @@ class PolicyVerificationCommand extends Command
     /**
      * {@inheritdoc}
      */
-    protected function initialize(InputInterface $input, OutputInterface $output)
+    protected function initialize(InputInterface $input, OutputInterface $output): void
     {
         $this->io = new SymfonyStyle($input, $output);
 
@@ -76,7 +76,7 @@ class PolicyVerificationCommand extends Command
     /**
      * {@inheritdoc}
      */
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->setName('edisonlabs:policy-verification')
@@ -185,7 +185,7 @@ class PolicyVerificationCommand extends Command
     /**
      * {@inheritdoc}
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $policySummary = $this->report->getResultSummary();
 
@@ -193,7 +193,7 @@ class PolicyVerificationCommand extends Command
         switch ($format) {
             case 'json':
                 $dataExclude = $input->getOption('data-exclude-output');
-                $dataExclude = explode(',', $dataExclude);
+                $dataExclude = explode(',', (string) $dataExclude);
 
                 if (!is_array($dataExclude)) {
                     throw new RuntimeException('Invalid data-exclude-output option value');
@@ -217,5 +217,7 @@ class PolicyVerificationCommand extends Command
             default:
                 throw new RuntimeException('Invalid format');
         }
+
+        return Command::SUCCESS;
     }
 }
