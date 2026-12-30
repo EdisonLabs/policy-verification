@@ -4,7 +4,7 @@
 
 ### 3.0.0, unreleased
 - Support Symfony 7 (symfony/config, console and dependency-injection ^6.4 || ^7.0), for Drupal 11.
-- Requires PHP 8.1 or later.
+- Requires PHP 8.3 or later.
 - Added return types to PolicyVerificationCommand::configure(), initialize() and execute(). Subclasses that override them must add the same return types.
 - execute() now returns Command::SUCCESS.
 - config/services.php uses $loader instead of $this, which Symfony 7 no longer supports in PHP config files.
